@@ -1,5 +1,6 @@
 import { Play } from "lucide-react";
 import { siteConfig } from "../config/site";
+import heroBanner from "../assets/hero-banner.jpg";
 import {
   UtensilsCrossed,
   Coffee,
@@ -23,17 +24,19 @@ export function VideoSection() {
           </h2>
         </div>
 
-        <div className="relative aspect-video rounded-3xl overflow-hidden border border-line bg-gradient-to-br from-surface via-surface-raised to-ink flex items-center justify-center group cursor-pointer">
-          <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_50%_50%,var(--color-amber),transparent_50%)]" />
+        <div className="relative aspect-video rounded-3xl overflow-hidden border border-line flex items-center justify-center group cursor-pointer">
+          <img
+            src={heroBanner}
+            alt="Indian Signwork products showcase"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-ink/50 group-hover:bg-ink/40 transition-colors" />
           <button
             aria-label="Play product showcase video"
             className="relative w-20 h-20 rounded-full bg-paper/95 flex items-center justify-center group-hover:scale-105 transition-transform"
           >
             <Play size={28} className="text-ink translate-x-0.5" fill="currentColor" />
           </button>
-          <span className="absolute bottom-6 left-6 text-xs text-paper-dim font-mono">
-            Placeholder — embed real product/installation footage here
-          </span>
         </div>
       </div>
     </section>

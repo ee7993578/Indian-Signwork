@@ -10,7 +10,7 @@ export default function ProductCard({ product }) {
 
   return (
     <div className="group edge-glow relative rounded-2xl border border-line bg-surface flex flex-col overflow-hidden">
-      <Link to={`/products/${product.slug}`} className="block p-6 aspect-[4/3] relative overflow-hidden">
+      <Link to={`/products/${product.slug}`} className="block aspect-[4/3] relative overflow-hidden">
         {product.badge && (
           <span className="absolute top-4 left-4 z-10 text-[10px] font-mono font-semibold tracking-wider uppercase bg-amber text-ink px-2.5 py-1 rounded-full">
             {product.badge}
@@ -22,7 +22,7 @@ export default function ProductCard({ product }) {
           </span>
         )}
         <div className="w-full h-full transition-transform duration-500 group-hover:scale-105">
-          <ProductVisual visual={product.visual} />
+          <ProductVisual visual={product.visual} image={product.images?.[0]} alt={product.name} className="w-full h-full" />
         </div>
       </Link>
 

@@ -108,7 +108,14 @@ const VISUALS = {
   custom: CustomShape,
 };
 
-export default function ProductVisual({ visual = "slim", glow = true, className = "" }) {
+export default function ProductVisual({ visual = "slim", glow = true, className = "", image = null, alt = "" }) {
+  if (image) {
+    return (
+      <div className={`${className} overflow-hidden rounded-xl`}>
+        <img src={image} alt={alt} className="w-full h-full object-cover" loading="lazy" />
+      </div>
+    );
+  }
   const Comp = VISUALS[visual] || SlimBoard;
   return (
     <div className={className}>

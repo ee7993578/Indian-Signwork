@@ -2,6 +2,10 @@ import { Link } from "react-router-dom";
 import { ArrowRight, MessageCircle, PenTool, Truck, ShieldCheck, Factory } from "lucide-react";
 import { buildWhatsAppLink } from "../config/site";
 import ProductVisual from "./ProductVisual";
+import ultraSlimBlack from "../assets/products/ultra-slim-black.jpg";
+import flangeCafe from "../assets/products/flange-cafe.jpg";
+import photoFrameTabletop from "../assets/products/photo-frame-tabletop.jpg";
+import flangeSaloon from "../assets/products/flange-saloon.jpg";
 
 const TRUST_POINTS = [
   { icon: PenTool, label: "Custom Designs" },
@@ -67,17 +71,17 @@ export default function Hero() {
 
         <div className="relative">
           <div className="grid grid-cols-2 gap-4">
-            <div className="reveal-up edge-glow rounded-2xl bg-surface border border-line p-6 aspect-square" style={{ animationDelay: "0.1s" }}>
-              <ProductVisual visual="slim" />
+            <div className="reveal-up edge-glow rounded-2xl bg-surface border border-line overflow-hidden aspect-square" style={{ animationDelay: "0.1s" }}>
+              <ProductVisual visual="slim" image={ultraSlimBlack} alt="Ultra slim LED board" className="w-full h-full" />
             </div>
-            <div className="reveal-up edge-glow rounded-2xl bg-surface border border-line p-6 aspect-square mt-8" style={{ animationDelay: "0.2s" }}>
-              <ProductVisual visual="lollipop" />
+            <div className="reveal-up edge-glow rounded-2xl bg-surface border border-line overflow-hidden aspect-square mt-8" style={{ animationDelay: "0.2s" }}>
+              <ProductVisual visual="lollipop" image={flangeCafe} alt="Lollipop flange board" className="w-full h-full" />
             </div>
-            <div className="reveal-up edge-glow rounded-2xl bg-surface border border-line p-6 aspect-square" style={{ animationDelay: "0.3s" }}>
-              <ProductVisual visual="frame" />
+            <div className="reveal-up edge-glow rounded-2xl bg-surface border border-line overflow-hidden aspect-square" style={{ animationDelay: "0.3s" }}>
+              <ProductVisual visual="frame" image={photoFrameTabletop} alt="LED photo frame" className="w-full h-full" />
             </div>
-            <div className="reveal-up edge-glow rounded-2xl bg-surface border border-line p-6 aspect-square mt-8" style={{ animationDelay: "0.4s" }}>
-              <ProductVisual visual="custom" />
+            <div className="reveal-up edge-glow rounded-2xl bg-surface border border-line overflow-hidden aspect-square mt-8" style={{ animationDelay: "0.4s" }}>
+              <ProductVisual visual="custom" image={flangeSaloon} alt="Custom LED signage" className="w-full h-full" />
             </div>
           </div>
         </div>

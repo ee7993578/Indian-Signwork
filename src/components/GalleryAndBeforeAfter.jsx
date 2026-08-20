@@ -1,14 +1,20 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import flangeNonVeg from "../assets/products/flange-nonveg.jpg";
+import flangeMedical from "../assets/products/flange-medical.jpg";
+import flangeSaloon from "../assets/products/flange-saloon.jpg";
+import flangeClinic from "../assets/products/flange-clinic.jpg";
+import ultraSlimBlack from "../assets/products/ultra-slim-black.jpg";
+import ultraSlimBig from "../assets/products/ultra-slim-big.jpg";
 
 const GALLERY_ITEMS = [
-  { category: "Restaurants", tall: true },
-  { category: "Shops", tall: false },
-  { category: "Salons", tall: false },
-  { category: "Clinics", tall: true },
-  { category: "Hotels", tall: false },
-  { category: "Offices", tall: true },
+  { category: "Restaurants", tall: true, image: flangeNonVeg },
+  { category: "Shops", tall: false, image: flangeMedical },
+  { category: "Salons", tall: false, image: flangeSaloon },
+  { category: "Clinics", tall: true, image: flangeClinic },
+  { category: "Hotels", tall: false, image: ultraSlimBlack },
+  { category: "Offices", tall: true, image: ultraSlimBig },
 ];
 
 export function InstallationGallery() {
@@ -34,20 +40,23 @@ export function InstallationGallery() {
           {GALLERY_ITEMS.map((item, i) => (
             <div
               key={i}
-              className={`group relative mb-4 rounded-2xl overflow-hidden border border-line bg-gradient-to-br from-surface to-surface-raised flex items-end p-5 ${
+              className={`group relative mb-4 rounded-2xl overflow-hidden border border-line bg-surface flex items-end p-5 ${
                 item.tall ? "h-72" : "h-52"
               }`}
             >
-              <div className="absolute inset-0 opacity-40 bg-[radial-gradient(circle_at_30%_20%,var(--color-amber),transparent_45%),radial-gradient(circle_at_80%_80%,var(--color-teal),transparent_45%)] group-hover:opacity-60 transition-opacity" />
+              <img
+                src={item.image}
+                alt={item.category}
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent" />
               <span className="relative text-sm font-medium text-paper bg-ink/60 backdrop-blur px-3 py-1.5 rounded-full">
                 {item.category}
               </span>
             </div>
           ))}
         </div>
-        <p className="text-xs text-paper-dim mt-4">
-          Illustrative preview — replace with real installation photography before launch.
-        </p>
       </div>
     </section>
   );

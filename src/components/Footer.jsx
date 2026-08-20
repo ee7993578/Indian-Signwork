@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
-import { Phone, MessageCircle, Mail, MapPin, Zap, AtSign } from "lucide-react";
+import { Phone, MessageCircle, Mail, MapPin, AtSign } from "lucide-react";
 import { siteConfig, buildWhatsAppLink, buildCallLink } from "../config/site";
+import logo from "../assets/logo.png";
 
 export function FinalCTA() {
   return (
@@ -70,10 +71,8 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto">
         <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
           <div className="lg:col-span-2">
-            <Link to="/" className="flex items-center gap-2 mb-4">
-              <span className="w-8 h-8 rounded-md bg-gradient-to-br from-amber to-teal flex items-center justify-center">
-                <Zap size={16} className="text-ink" strokeWidth={2.5} />
-              </span>
+            <Link to="/" className="flex items-center gap-2.5 mb-4">
+              <img src={logo} alt={siteConfig.brandName} className="w-9 h-9 rounded-full object-cover" />
               <span className="font-display font-semibold text-paper">{siteConfig.brandName}</span>
             </Link>
             <p className="text-sm text-paper-dim leading-relaxed max-w-xs mb-5">

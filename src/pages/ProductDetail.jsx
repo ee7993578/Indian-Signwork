@@ -18,7 +18,7 @@ import ProductVisual from "../components/ProductVisual";
 import { useCart } from "../context/CartContext";
 import { buildWhatsAppLink } from "../config/site";
 
-const GALLERY_LABELS = ["Front view", "Side profile", "LED on", "LED off", "Installed", "Close-up", "Packaging"];
+
 
 export default function ProductDetail() {
   const { slug } = useParams();
@@ -78,27 +78,29 @@ export default function ProductDetail() {
       <div className="grid lg:grid-cols-2 gap-12">
         {/* Gallery */}
         <div>
-          <div className="edge-glow rounded-2xl border border-line bg-surface p-10 aspect-square mb-4">
-            <ProductVisual visual={product.visual} />
+          <div className="edge-glow rounded-2xl border border-line bg-surface overflow-hidden aspect-square mb-4">
+            <ProductVisual
+              visual={product.visual}
+              image={product.images?.[activeImage]}
+              alt={product.name}
+              className="w-full h-full"
+            />
           </div>
-          <div className="flex gap-2 overflow-x-auto no-scrollbar">
-            {GALLERY_LABELS.map((label, i) => (
-              <button
-                key={label}
-                onClick={() => setActiveImage(i)}
-                className={`shrink-0 w-16 h-16 rounded-lg border p-2 flex flex-col items-center justify-center gap-0.5 ${
-                  activeImage === i ? "border-amber" : "border-line"
-                }`}
-              >
-                <div className="w-8 h-8">
-                  <ProductVisual visual={product.visual} glow={false} />
-                </div>
-              </button>
-            ))}
-          </div>
-          <p className="text-[11px] text-paper-dim mt-2 font-mono">
-            Showing: {GALLERY_LABELS[activeImage]} — placeholder visual, replace with real product photography.
-          </p>
+          {product.images && product.images.length > 1 && (
+            <div className="flex gap-2 overflow-x-auto no-scrollbar">
+              {product.images.map((img, i) => (
+                <button
+                  key={img}
+                  onClick={() => setActiveImage(i)}
+                  className={`shrink-0 w-16 h-16 rounded-lg border overflow-hidden ${
+                    activeImage === i ? "border-amber" : "border-line"
+                  }`}
+                >
+                  <img src={img} alt={`${product.name} ${i + 1}`} className="w-full h-full object-cover" />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Info + customization */}

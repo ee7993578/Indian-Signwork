@@ -23,9 +23,9 @@ export default function CategoryGrid() {
               to={`/products?category=${cat.id}`}
               className="group edge-glow relative rounded-2xl border border-line bg-surface overflow-hidden flex flex-col"
             >
-              <div className="p-8 aspect-[16/10] flex items-center justify-center overflow-hidden">
-                <div className="w-3/4 h-3/4 transition-transform duration-500 group-hover:scale-105">
-                  <ProductVisual visual={cat.visual} />
+              <div className="aspect-[16/10] flex items-center justify-center overflow-hidden">
+                <div className="w-full h-full transition-transform duration-500 group-hover:scale-105">
+                  <ProductVisual visual={cat.visual} image={cat.image} alt={cat.name} className="w-full h-full" />
                 </div>
               </div>
               <div className="p-6 border-t border-line flex items-start justify-between gap-4">

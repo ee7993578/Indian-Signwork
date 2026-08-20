@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { Menu, X, MessageCircle, Phone, ShoppingCart, Zap } from "lucide-react";
+import { Menu, X, MessageCircle, Phone, ShoppingCart } from "lucide-react";
 import { siteConfig, buildWhatsAppLink, buildCallLink } from "../config/site";
 import { useCart } from "../context/CartContext";
+import logo from "../assets/logo.png";
 
 const NAV_LINKS = [
   { label: "Home", to: "/" },
@@ -34,10 +35,8 @@ export default function Header() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2 group">
-          <span className="w-9 h-9 rounded-md bg-gradient-to-br from-amber to-teal flex items-center justify-center shrink-0">
-            <Zap size={18} className="text-ink" strokeWidth={2.5} />
-          </span>
+        <Link to="/" className="flex items-center gap-2.5 group">
+          <img src={logo} alt={siteConfig.brandName} className="w-10 h-10 rounded-full object-cover shrink-0" />
           <span className="font-display font-semibold text-lg tracking-tight text-paper">
             {siteConfig.brandName}
           </span>

@@ -1,30 +1,46 @@
 // Structured product catalog. In production this would be fetched from
 // an admin-managed API — the UI never hardcodes product info directly.
 
+import ultraSlimBlack from "../assets/products/ultra-slim-black.jpg";
+import ultraSlimWhite from "../assets/products/ultra-slim-white.jpg";
+import ultraSlimBig from "../assets/products/ultra-slim-big.jpg";
+import flangeCafe from "../assets/products/flange-cafe.jpg";
+import flangeSaloon from "../assets/products/flange-saloon.jpg";
+import flangeClinic from "../assets/products/flange-clinic.jpg";
+import flangeClinicHindi from "../assets/products/flange-clinic-hindi.jpg";
+import flangeMedical from "../assets/products/flange-medical.jpg";
+import flangeNonVeg from "../assets/products/flange-nonveg.jpg";
+import photoFrameTabletop from "../assets/products/photo-frame-tabletop.jpg";
+import photoFrameWall from "../assets/products/photo-frame-wall.jpg";
+
 export const categories = [
   {
     id: "ultra-slim",
     name: "Ultra Slim LED Boards",
     tagline: "Slim, bright and elegant illuminated boards for shops, offices and businesses.",
     visual: "slim",
+    image: ultraSlimBlack,
   },
   {
     id: "lollipop",
     name: "Lollipop Flange Boards",
     tagline: "Double-sided illuminated signage designed to make your business visible from the street.",
     visual: "lollipop",
+    image: flangeCafe,
   },
   {
     id: "photo-frame",
     name: "LED Photo Frames",
     tagline: "Premium illuminated photo and promotional display frames.",
     visual: "frame",
+    image: photoFrameTabletop,
   },
   {
     id: "custom",
     name: "Custom LED Signage",
     tagline: "Have a different requirement? We create completely customized signage.",
     visual: "custom",
+    image: photoFrameWall,
   },
 ];
 
@@ -35,6 +51,7 @@ export const products = [
     slug: "a4-ultra-slim-led-board",
     category: "ultra-slim",
     visual: "slim",
+    images: [ultraSlimWhite, ultraSlimBlack, ultraSlimBig],
     description:
       "An edge-lit acrylic board with even, glare-free illumination — built for shopfronts, reception desks and counters that need to stand out without looking loud.",
     price: 999,
@@ -57,6 +74,7 @@ export const products = [
     slug: "a3-ultra-slim-led-board",
     category: "ultra-slim",
     visual: "slim",
+    images: [ultraSlimBig, ultraSlimBlack, ultraSlimWhite],
     description:
       "The larger sibling of our A4 board — more surface area for logos and menus, same paper-thin profile and bright, even light.",
     price: 1499,
@@ -79,6 +97,7 @@ export const products = [
     slug: "led-lollipop-flange-board",
     category: "lollipop",
     visual: "lollipop",
+    images: [flangeCafe, flangeSaloon, flangeNonVeg, flangeMedical, flangeClinic, flangeClinicHindi],
     description:
       "A double-sided, illuminated flange sign built to catch attention from both directions of the street — the format street-facing shops rely on most.",
     price: 999,
@@ -101,6 +120,7 @@ export const products = [
     slug: "led-photo-frame",
     category: "photo-frame",
     visual: "frame",
+    images: [photoFrameTabletop, photoFrameWall],
     description:
       "A backlit display frame that makes photos, menus and promotions look premium — ideal for waiting areas, counters and window displays.",
     price: 899,
